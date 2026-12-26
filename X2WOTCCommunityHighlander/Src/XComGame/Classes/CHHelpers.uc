@@ -708,6 +708,53 @@ static function UpdateTransitionMap()
 }
 // End Issue #388
 
+static function RequestContent()
+{
+	local XComGameStateHistory History;
+	local XComGameState StartState;
+	local array<string> Archetypes;
+
+	History = `XCOMHISTORY;
+	StartState = History.GetGameStateFromHistory(History.FindStartStateIndex());
+
+	if (StartState == none)
+	{
+		`CONTENT.RequestContent();
+		return;
+	}
+
+	AddStateResources(StartState, Archetypes);
+	AddDLCResources(Archetypes);
+
+	`CONTENT.RequiredArchetypes = Archetypes;
+}
+
+static function AddStateResources(XComGameState GameState, out array<string> Archetypes)
+{
+	local XComGameState_BaseObject StateObject;
+
+	foreach GameState.IterateByClassType(class'XComGameState_BaseObject', StateObject)
+	{
+		StateObject.RequestResources(Archetypes);
+	}
+}
+
+static function AddDLCResources(out array<string> Archetypes)
+{
+	local array<X2DownloadableContentInfo> DLCInfos;
+	local int DLCIndex, ResourceIndex;
+
+	DLCInfos = `ONLINEEVENTMGR.GetDLCInfos(false);
+
+	for (DLCIndex = 0; DLCIndex < DLCInfos.Length; DLCIndex++)
+	{
+		for (ResourceIndex = 0; ResourceIndex < DLCInfos[DLCIndex].AdditionalDLCResources.Length; ResourceIndex++)
+		{
+			Archetypes.AddItem(DLCInfos[DLCIndex].AdditionalDLCResources[ResourceIndex]);
+		}
+	}
+}
+
 // Start Issue #476
 static function bool TargetingClassRequiresActivation(X2TargetingMethod TargetingMethod)
 {
