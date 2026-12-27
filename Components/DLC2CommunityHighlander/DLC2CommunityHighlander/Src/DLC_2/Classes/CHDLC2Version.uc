@@ -10,7 +10,7 @@ var string Commit;
 defaultproperties
 {
 	MajorVersion = 1;
-	MinorVersion = 32;
-	PatchVersion = 1;
+	MinorVersion = 31;
+	PatchVersion = 2;
 	Commit = "";
 }
