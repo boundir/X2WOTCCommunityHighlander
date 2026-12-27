@@ -712,8 +712,6 @@ static function UpdateTransitionMap()
 /// HL-Docs: ref:Bugfixes; issue:1650
 /// Speed up listing the assets to load for a mission, the Avenger or a saved game, which could stall the loading screen in long campaigns.
 //
-// Script version of the native XComContentManager.RequestContent(), which calls RequestResources on every object of the start state.
-// Each call from native code copies the whole list twice, a call from script passes it by reference.
 static function RequestContent()
 {
 	local XComGameStateHistory History;
@@ -723,7 +721,6 @@ static function RequestContent()
 	History = `XCOMHISTORY;
 	StartState = History.GetGameStateFromHistory(History.FindStartStateIndex());
 
-	// Without a start state, the native version reads a cache that script cannot access.
 	if (StartState == none)
 	{
 		`CONTENT.RequestContent();
