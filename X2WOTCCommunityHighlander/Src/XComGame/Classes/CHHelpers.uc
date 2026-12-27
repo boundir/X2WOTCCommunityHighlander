@@ -735,7 +735,10 @@ static function AddStateResources(XComGameState GameState, out array<string> Arc
 
 	foreach GameState.IterateByClassType(class'XComGameState_BaseObject', StateObject)
 	{
-		StateObject.RequestResources(Archetypes);
+		if (!StateObject.IsPendingKill())
+		{
+			StateObject.RequestResources(Archetypes);
+		}
 	}
 }
 
